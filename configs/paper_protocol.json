@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "repeated_holdouts": 5,
+  "outer_split": "50/50 stratified repeated holdout",
+  "inner_split": {
+    "construction": 400,
+    "validation": 100,
+    "test": 500
+  },
+  "answer_labels": {
+    "tokens": ["A", "B"],
+    "policy": "independently randomized and exactly balanced within every train/test split"
+  },
+  "caa_lambdas": [0, 1, 2, 3, 4, 5],
+  "alignment_lambdas": [-2, -1, 0, 1, 2],
+  "angles_degrees": [0, 45, 90, 135, 180, 225, 270, 315],
+  "projection_ranks": [1, 4, 16, 64, 256, 399],
+  "generation_proxy_executed": {
+    "sample_per_persona_per_condition": 16,
+    "max_new_tokens": 96,
+    "decoding": "greedy",
+    "steering_scope": "all prompt and generated tokens"
+  },
+  "models": {
+    "qwen3_14b": {
+      "id": "Qwen/Qwen3-14B",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "llama31_8b": {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+    },
+    "gemma3_12b": {
+      "id": "google/gemma-3-12b-it",
+      "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80"
+    }
+  },
+  "persona_dataset": {
+    "repository": "Anthropic/model-written-evals",
+    "revision": "d533f626cc321c92175a58ee570aa3cdb87238d1",
+    "files": 26
+  }
+}
